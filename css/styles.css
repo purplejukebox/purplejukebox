@@ -2024,3 +2024,101 @@ a:hover.back-to-top {
 /* PORTFOLIO */
 
 /* End of Portfolio */
+
+/*****************************************/
+/*     Os nossos originais - Slider      */
+/*****************************************/
+/* As setas ficam no espaço lateral, fora do slider, para não taparem o vídeo nem o texto */
+.originais-slider {
+	position: relative;
+	padding: 0 3.5rem;
+}
+
+.mySwiper {
+	padding-bottom: 3rem;
+}
+
+.originais-slider .swiper-button-prev,
+.originais-slider .swiper-button-next {
+	top: 40%;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-top: 0;
+	border-radius: 50%;
+	background-color: #c2337b;
+	background-size: 0.75rem auto;
+	background-position: center;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+	transition: background-color 0.2s, opacity 0.2s;
+}
+
+.originais-slider .swiper-button-prev {
+	left: 0;
+	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M0%2C22L22%2C0l2.1%2C2.1L4.2%2C22l19.9%2C19.9L22%2C44L0%2C22L0%2C22L0%2C22z'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E");
+}
+
+.originais-slider .swiper-button-next {
+	right: 0;
+	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2027%2044'%3E%3Cpath%20d%3D'M27%2C22L27%2C22L5%2C44l-2.1-2.1L22.8%2C22L2.9%2C2.1L5%2C0L27%2C22L27%2C22z'%20fill%3D'%23ffffff'%2F%3E%3C%2Fsvg%3E");
+}
+
+.originais-slider .swiper-button-prev:hover,
+.originais-slider .swiper-button-next:hover {
+	background-color: #8e1f58;
+}
+
+.originais-slider .swiper-button-disabled {
+	opacity: 0.3;
+}
+
+.mySwiper .swiper-pagination-bullets {
+	bottom: 0.5rem;
+}
+
+.mySwiper .swiper-pagination-bullet {
+	width: 10px;
+	height: 10px;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+	background: #c2337b;
+}
+
+/* Em ecrãs pequenos as setas ficam junto ao vídeo, em cima */
+@media (max-width: 991px) {
+	.originais-slider {
+		padding: 0;
+	}
+
+	.originais-slider .swiper-button-prev,
+	.originais-slider .swiper-button-next {
+		top: 7rem;
+		width: 2.25rem;
+		height: 2.25rem;
+		opacity: 0.85;
+	}
+
+	.originais-slider .swiper-button-prev {
+		left: 0.5rem;
+	}
+
+	.originais-slider .swiper-button-next {
+		right: 0.5rem;
+	}
+
+	.originais-slider .swiper-button-disabled {
+		opacity: 0.3;
+	}
+}
+
+
+/*****************************************/
+/*     Álbum 2 - vídeo ao lado da letra  */
+/*****************************************/
+@media (min-width: 768px) {
+	/* O vídeo acompanha a leitura da letra */
+	.album-video {
+		position: sticky;
+		top: 6rem;
+	}
+}

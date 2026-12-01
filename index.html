@@ -85,6 +85,9 @@
             </div>
           </li>
           <li class="nav-item">
+            <a class="nav-link page-scroll" href="cd2.html">2</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link page-scroll" href="musicas.html">Músicas</a>
           </li>
           <li class="nav-item">
@@ -227,13 +230,6 @@
       <div class="row">
         <div class="col-lg-12">
           <h2 style="text-align: center; margin-bottom: 2rem">O nosso trabalho mais recente:</h2>
-          <!-- Botão de pack-->
-          <div class="text-center">
-            <a class="btn-solid-reg mb-5" target="blank"
-              href="https://emporiumeditora.com/collections/ebooks/products/depois-da-tempestade?_pos=1&_sid=9e3128fe4&_ss=r">Pack
-              Livro + CD</a>
-          </div>
-          <!--end of Botao pack-->
 
           <h5 style="text-align: center; margin-bottom: 2rem">Sinopse:</h5>
           <p style="text-align: justify" >
@@ -273,7 +269,8 @@
   <!-- Text Slider -->
   <h2 style="text-align: center; margin-bottom: 2rem">Os nossos originais:</h2>
   <div class="container">
-    <!-- Swiper -->
+    <!-- Swiper (setas fora do slider para não taparem o conteúdo) -->
+    <div class="originais-slider">
     <div class="swiper-container mySwiper">
       <div class="swiper-wrapper">
         <div class="swiper-slide">
@@ -306,20 +303,18 @@
             <!-- 1. The <iframe> (and video player) will replace this <div> tag. -->
             <div class="image-container col-lg-6 col-12 pb-4" id="player1"></div>
             <div class="col-lg-6 col-12" style="align-content: flex-end;">
-              <div>
-                <h4>Message Me</h4>
-                <h5 style="color: grey">Daniel Ferraz ft. Rui Carvalho</h5>
+              <div class="text-container">
+                <h4>Lado a Lado</h4>
+                <h5 style="color: grey">Purple Jukebox</h5>
                 <p>
-                  O primeiro original do Daniel Ferraz foi lançado em
-                  Fevereiro de 2020 e contou com a participação de Rui
-                  Carvalho como vocalista.
+                  Uma das primeiras músicas do novo álbum dos Purple Jukebox,
+                  <a href="cd2.html">"2"</a>, o primeiro cantado em português.
+                  Uma canção sobre um amor desajeitado, vivido lado a lado.
                 </p>
                 <p class="testimonial-text">
-                  "Uma música que nos atinge o coração e deixa uma sensação de prazer, conforto e leveza. Com uma
-                  batida forte/trap e sons cintilantes que, tal como as músicas que produzo, nos transportam para um
-                  lugar diferente!"
+                  "Não sei o que senti, não sei o que perdi, contigo lado a lado, num amor desajeitado."
                 </p>
-                <div class="testimonial-author">Daniel Ferraz</div>
+                <div class="testimonial-author">Lado a Lado</div>
               </div>
               <!-- end of text-container -->
             </div>
@@ -426,9 +421,10 @@
           </div>
         </div>
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
       <div class="swiper-pagination"></div>
+    </div>
+    <div class="swiper-button-next" aria-label="Música seguinte"></div>
+    <div class="swiper-button-prev" aria-label="Música anterior"></div>
     </div>
     <div style="text-align: center">
       <a class="btn-solid-lg mt-4 mb-5" href="musicas.html">Ver mais</a>
@@ -536,7 +532,8 @@
 
   <!-- Swiper JS -->
   <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <!-- Swiper local (mesma versão que css/swiper.css) -->
+  <script src="js/swiper.min.js"></script>
   <script>
     var swiper = new Swiper(".mySwiper", {
       slidesPerView: 1,
@@ -547,19 +544,21 @@
         clickable: true,
       },
       navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
+        nextEl: ".originais-slider .swiper-button-next",
+        prevEl: ".originais-slider .swiper-button-prev",
       },
     });
 
-    swiper.on("slideChange", function () {
-      player.pauseVideo();
-      player1.pauseVideo();
-      player2.pauseVideo();
-      player3.pauseVideo();
-    });
-
     var player, player1, player2, player3;
+
+    // Pausa os vídeos ao mudar de slide (ignora leitores que ainda não carregaram)
+    swiper.on("slideChange", function () {
+      [player, player1, player2, player3].forEach(function (p) {
+        if (p && typeof p.pauseVideo === "function") {
+          p.pauseVideo();
+        }
+      });
+    });
 
     function onYouTubeIframeAPIReady() {
       player = new YT.Player("player", {
@@ -570,7 +569,7 @@
       player1 = new YT.Player("player1", {
         height: "300rem",
         width: "100%",
-        videoId: "aO8sgee7Jss",
+        videoId: "EwAm07bs6H8",
       });
       player2 = new YT.Player("player2", {
         height: "300rem",

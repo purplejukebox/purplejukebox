@@ -17,16 +17,25 @@
     // jQuery for page scrolling feature - requires jQuery Easing plugin
     $(function () {
         $(document).on('click', 'a.page-scroll', function (event) {
-            var $anchor = $(this);
+            // Só faz scroll suave para âncoras na própria página (#secao ou o botão "body");
+            // links para outras páginas ou sites seguem a navegação normal.
+            var href = $(this).attr('href');
+            if (!href || (href !== 'body' && !/^#[\w-]+$/.test(href))) {
+                return;
+            }
+            var $target = $(href);
+            if (!$target.length) {
+                return;
+            }
             $('html, body').stop().animate({
-                scrollTop: $($anchor.attr('href')).offset().top
+                scrollTop: $target.offset().top
             }, 600, 'easeInOutExpo');
             event.preventDefault();
         });
     });
 
     // offcanvas script from Bootstrap + added element to close menu on click in small viewport
-    $('[data-toggle="offcanvas"], .navbar-nav li a:not(.dropdown-toggle').on('click', function () {
+    $('[data-toggle="offcanvas"], .navbar-nav li a:not(.dropdown-toggle)').on('click', function () {
         $('.offcanvas-collapse').toggleClass('open')
     })
 
